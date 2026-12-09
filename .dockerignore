@@ -1,0 +1,16 @@
+.git
+.gitignore
+backend/.env
+backend/.env.*
+!backend/.env.example
+backend/.phpunit.result.cache
+backend/vendor
+backend/node_modules
+backend/database/*.sqlite*
+backend/storage/app/public/*
+!backend/storage/app/public/.gitignore
+backend/storage/logs/*
+!backend/storage/logs/.gitignore
+frontend/node_modules
+frontend/dist
+frontend/.env*
