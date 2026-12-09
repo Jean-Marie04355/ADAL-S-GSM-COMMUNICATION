@@ -1,6 +1,7 @@
 databases:
   - name: adals-gsm-db
     plan: free
+    region: frankfurt
     databaseName: adals_gsm
     user: adals_gsm
 

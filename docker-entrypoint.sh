@@ -38,8 +38,18 @@ chown -R www-data:www-data storage bootstrap/cache database
 rm -f public/storage
 php artisan storage:link --force || ln -s ../storage/app/public public/storage
 
-# Run database migrations
-php artisan migrate --force
+# Run database migrations (retry briefly if Postgres is still finishing startup)
+for attempt in 1 2 3 4 5; do
+  if php artisan migrate --force; then
+    break
+  fi
+  if [ "$attempt" -eq 5 ]; then
+    echo "Database migration failed after 5 attempts." >&2
+    exit 1
+  fi
+  echo "Waiting for database before retrying migration ($attempt/5)..."
+  sleep 3
+done
 
 # Seed initial admin, settings, categories, and starter catalog on first boot only
 USER_COUNT="$(php -r "require 'vendor/autoload.php'; \$app = require 'bootstrap/app.php'; \$app->make(Illuminate\Contracts\Console\Kernel::class)->bootstrap(); echo App\Models\User::count();")"
